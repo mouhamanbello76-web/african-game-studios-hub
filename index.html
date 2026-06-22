@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>African Game Studios Hub - Actualités et studios de jeux vidéo africains</title>
+    <!-- Balises SEO essentielles -->
+    <meta name="description" content="African Game Studios Hub : découvrez les studios de jeux vidéo africains (Kiro'o Games, Black Matrix, Leti Arts, Maliyo...), leurs jeux, actualités et l'évolution du gaming en Afrique.">
+    <meta name="keywords" content="jeux vidéo africains, studios de jeux, Kiro'o Games, Black Matrix Studio, Leti Arts, Maliyo Games, Monster Forest 2, Aurion, gaming Afrique, actualités gaming, Relooted, Nyamakop">
+    <meta name="author" content="African Game Studios Hub">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://africangamestudioshub.com/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="African Game Studios Hub - Le média des studios de jeux vidéo africains">
+    <meta property="og:description" content="Suivez l'actualité des studios africains, découvrez leurs jeux et l'innovation du gaming sur le continent.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://africangamestudioshub.com/">
+    <meta property="og:image" content="https://africangamestudioshub.com/og-image.jpg">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="African Game Studios Hub - Le média des studios de jeux vidéo africains">
+    <meta name="twitter:description" content="Actualités, studios et innovations du jeu vidéo en Afrique.">
+
+    <meta name="theme-color" content="#1a1a1a">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="manifest" href="data:application/json,{'name':'African Game Studios Hub','short_name':'AGS Hub','start_url':'/','display':'standalone','background_color':'#1a1a1a','theme_color':'#1a1a1a','icons':[{'src':'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>','sizes':'512x512','type':'image/svg+xml'}]}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a {
+            color: #e0e0e0;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PARTICULES ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cc0000;
+            border-radius: 4px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(204, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span {
+            color: #cc0000;
+        }
+        .logo i {
+            color: #cc0000;
+            font-size: 1.6rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #cc0000;
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #fff;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        .nav-menu a.active {
+            color: #fff;
+        }
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            padding: 140px 0 80px;
+            text-align: center;
+            background: linear-gradient(180deg, #0d0d0d 0%, #1a0a0a 100%);
+            border-bottom: 1px solid rgba(204, 0, 0, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero h1 span {
+            color: #cc0000;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: #b0b0b0;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #cc0000;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .hero .btn:hover {
+            background: #ff1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(204, 0, 0, 0.4);
+        }
+
+        /* ===== SECTIONS GÉNÉRALES ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #cc0000;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #b0b0b0;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        /* ===== STUDIOS À LA UNE ===== */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .featured-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 30px 25px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #cc0000;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .featured-card:hover::before {
+            transform: scaleX(1);
+        }
+        .featured-card:hover {
+            transform: translateY(-8px);
+            border-color: #cc0000;
+            box-shadow: 0 12px 40px rgba(204, 0, 0, 0.15);
+        }
+
+        .featured-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .featured-card .country {
+            color: #cc0000;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        .featured-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+        .featured-card .small-meta {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 12px;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 12px;
+        }
+        .featured-card .studio-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+            background: #cc0000;
+        }
+
+        /* ===== FICHES STUDIOS ===== */
+        .studios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .studio-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .studio-card:hover {
+            transform: translateY(-8px);
+            border-color: #cc0000;
+            box-shadow: 0 12px 40px rgba(204, 0, 0, 0.15);
+        }
+
+        .studio-card .img-placeholder {
+            height: 120px;
+            background: linear-gradient(135deg, #2a1a1a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 16px;
+        }
+        .studio-card .img-placeholder .studio-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            background: #cc0000;
+            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+        }
+
+        .studio-card .info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .studio-card .info h4 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .studio-card .info .meta {
+            font-size: 0.85rem;
+            color: #cc0000;
+            margin-bottom: 8px;
+        }
+        .studio-card .info p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            flex: 1;
+            margin-bottom: 14px;
+        }
+        .studio-card .info .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .studio-card .info .btn-sm {
+            padding: 8px 22px;
+            background: transparent;
+            color: #cc0000;
+            border: 1px solid #cc0000;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .studio-card .info .btn-sm:hover {
+            background: #cc0000;
+            color: #fff;
+        }
+        .studio-card .info .btn-sm i {
+            font-size: 0.8rem;
+        }
+
+        /* ===== ACTUALITÉS ===== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.4s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: #cc0000;
+        }
+        .news-card .date {
+            color: #cc0000;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .news-card h4 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 8px 0 6px;
+        }
+        .news-card p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        /* ===== À PROPOS ===== */
+        .about-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #2a2a2a;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .about-content p {
+            color: #b0b0b0;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+        .about-content .highlight {
+            color: #cc0000;
+            font-weight: 600;
+        }
+
+        /* ===== CARTE DU MONDE ===== */
+        .world-map {
+            background: #111;
+            border-radius: 20px;
+            padding: 30px 20px;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            min-height: 350px;
+            overflow: hidden;
+        }
+        .map-svg-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .map-svg-container svg {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            fill: #2a2a2a;
+            stroke: #3a3a3a;
+            stroke-width: 1.5;
+        }
+        .map-dot {
+            fill: #cc0000;
+            stroke: #0d0d0d;
+            stroke-width: 2;
+            transition: r 0.3s, fill 0.3s;
+            cursor: default;
+        }
+        .map-dot:hover {
+            fill: #ff1a1a;
+            r: 7;
+        }
+        .map-label {
+            fill: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        /* ===== CHIFFRES ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item {
+            background: #1a1a1a;
+            padding: 30px 15px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        .stat-item:hover {
+            border-color: #cc0000;
+        }
+        .stat-item .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #cc0000;
+            display: block;
+            line-height: 1.2;
+        }
+        .stat-item .label {
+            font-size: 0.95rem;
+            color: #b0b0b0;
+            margin-top: 6px;
+        }
+
+        /* ===== RECHERCHE ===== */
+        .search-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .search-wrap input {
+            width: 100%;
+            max-width: 500px;
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: 1px solid #2a2a2a;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .search-wrap input:focus {
+            border-color: #cc0000;
+        }
+        .search-wrap input::placeholder {
+            color: #666;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #2a2a2a;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #ccc;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #2a2a2a;
+            background: #0d0d0d;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            transition: border 0.3s;
+            outline: none;
+            font-family: inherit;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #cc0000;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form .btn-submit {
+            padding: 14px 40px;
+            background: #cc0000;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .contact-form .btn-submit:hover {
+            background: #ff1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(204, 0, 0, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: #0a0a0a;
+            border-top: 1px solid #1a1a1a;
+            padding: 30px 0;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        footer span {
+            color: #cc0000;
+        }
+
+        /* ===== BOUTON RETOUR HAUT ===== */
+        #back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #cc0000;
+            color: #fff;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(204, 0, 0, 0.3);
+        }
+        #back-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #back-top:hover {
+            background: #ff1a1a;
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* ===== ANIMATIONS DÉFILEMENT ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 16px 0 10px;
+                gap: 14px;
+                border-top: 1px solid #2a2a2a;
+                margin-top: 10px;
+            }
+            .nav-menu.open {
+                display: flex;
+            }
+            .nav-menu a {
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+            .about-content {
+                padding: 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .world-map {
+                min-height: 250px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 10px 0;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .stat-item .number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PARTICULES ===== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                AGS<span>Hub</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="active">Accueil</a>
+                <a href="#studios">Studios</a>
+                <a href="#news">Actualités</a>
+                <a href="#about">À propos</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Découvrez les studios de jeux vidéo <span>qui construisent l'avenir du gaming en Afrique</span></h1>
+            <p>Présentation des studios africains qui innovent dans l'industrie du jeu vidéo sur le continent.</p>
+            <a href="#studios" class="btn">Explorer les studios</a>
+        </div>
+    </section>
+
+    <!-- ===== STUDIOS À LA UNE ===== -->
+    <section id="featured" class="container reveal">
+        <h2 class="section-title">Studios à la une</h2>
+        <div class="featured-grid" id="featuredGrid">
+            <!-- Généré par JS -->
+        </div>
+    </section>
+
+    <!-- ===== FICHES STUDIOS ===== -->
+    <section id="studios" class="container reveal">
+        <h2 class="section-title">Tous les studios africains</h2>
+        <p class="section-subtitle">Découvrez une sélection de studios de jeux vidéo à travers le continent.</p>
+
+        <!-- Barre de recherche -->
+        <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="Rechercher un studio...">
+        </div>
+
+        <div class="studios-grid" id="studiosGrid">
+            <!-- Les cartes seront générées par JS -->
+        </div>
+    </section>
+
+    <!-- ===== ACTUALITÉS ===== -->
+    <section id="news" class="container reveal">
+        <h2 class="section-title">Actualités récentes</h2>
+        <div class="news-grid" id="newsGrid">
+            <!-- Généré par JS -->
+        </div>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section id="about" class="container reveal">
+        <h2 class="section-title">À propos</h2>
+        <div class="about-content">
+            <p><span class="highlight">African Game Studios Hub</span> est un média indépendant dédié à la promotion et à la couverture de l'industrie du jeu vidéo en Afrique. Notre mission est de mettre en lumière les studios, les développeurs et les créateurs qui façonnent l'avenir du gaming sur le continent.</p>
+            <p>Créé en 2026, notre plateforme s'engage à offrir une <span class="highlight">information de qualité</span> sur l'écosystème vidéoludique africain, en couvrant les actualités, les sorties de jeux, les événements et les innovations technologiques.</p>
+            <p>Nous croyons fermement que l'Afrique est le prochain grand terrain de jeu de l'industrie vidéoludique mondiale. Avec une population jeune, une créativité débordante et une culture riche, le continent possède tous les atouts pour devenir un acteur majeur du gaming international.</p>
+            <p><span class="highlight">Notre vision :</span> faire du jeu vidéo un vecteur de rayonnement culturel, de création d'emplois et de développement économique pour l'Afrique.</p>
+        </div>
+    </section>
+
+    <!-- ===== CARTE DU MONDE ===== -->
+    <section class="container reveal">
+        <h2 class="section-title">Carte des studios</h2>
+        <div class="world-map">
+            <div class="map-svg-container">
+                <svg viewBox="0 0 900 450" preserveAspectRatio="xMidYMid meet">
+                    <rect width="900" height="450" fill="#111" rx="12" />
+                    <!-- Continents stylisés -->
+                    <path d="M150 100 Q200 60 280 80 Q340 100 360 140 Q380 180 340 210 Q300 230 260 200 Q220 170 180 150 Z" fill="#1f1f1f" stroke="#2a2a2a" stroke-width="1.5" />
+                    <path d="M550 120 Q620 90 700 110 Q760 140 780 180 Q800 220 760 250 Q700 270 640 240 Q580 200 540 170 Z" fill="#1f1f1f" stroke="#2a2a2a" stroke-width="1.5" />
+                    <path d="M380 260 Q420 230 480 240 Q520 260 500 300 Q480 330 440 320 Q400 310 380 280 Z" fill="#1f1f1f" stroke="#2a2a2a" stroke-width="1.5" />
+                    <path d="M200 280 Q260 260 320 280 Q360 310 340 350 Q300 380 240 360 Q200 340 190 300 Z" fill="#1f1f1f" stroke="#2a2a2a" stroke-width="1.5" />
+                    <path d="M680 300 Q730 280 780 310 Q810 350 780 380 Q740 400 700 380 Q670 350 680 300 Z" fill="#1f1f1f" stroke="#2a2a2a" stroke-width="1.5" />
+
+                    <!-- Points des studios africains -->
+                    <circle cx="280" cy="300" r="5" class="map-dot" />
+                    <text x="290" y="295" class="map-label">Kiro'o</text>
+
+                    <circle cx="200" cy="270" r="5" class="map-dot" />
+                    <text x="210" y="265" class="map-label">Leti Arts</text>
+
+                    <circle cx="220" cy="285" r="5" class="map-dot" />
+                    <text x="230" y="280" class="map-label">Maliyo</text>
+
+                    <circle cx="530" cy="300" r="5" class="map-dot" />
+                    <text x="540" y="295" class="map-label">Celestial</text>
+
+                    <circle cx="460" cy="260" r="5" class="map-dot" />
+                    <text x="470" y="255" class="map-label">Qene</text>
+
+                    <circle cx="200" cy="240" r="5" class="map-dot" />
+                    <text x="210" y="235" class="map-label">Kayfo</text>
+
+                    <circle cx="530" cy="280" r="5" class="map-dot" />
+                    <text x="540" y="275" class="map-label">Sea Monster</text>
+
+                    <circle cx="260" cy="260" r="5" class="map-dot" />
+                    <text x="270" y="255" class="map-label">Black Matrix</text>
+
+                    <circle cx="460" cy="300" r="5" class="map-dot" />
+                    <text x="470" y="295" class="map-label">Nyamakop</text>
+
+                    <circle cx="300" cy="240" r="5" class="map-dot" />
+                    <text x="310" y="235" class="map-label">Kuluya</text>
+
+                    <circle cx="440" cy="280" r="5" class="map-dot" />
+                    <text x="450" y="275" class="map-label">Kola</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CHIFFRES ===== -->
+    <section class="container reveal">
+        <h2 class="section-title">L'industrie en chiffres</h2>
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-item">
+                <span class="number" data-target="65">0</span>
+                <span class="label">Studios référencés</span>
+            </div>
+            <div class="stat-item">
+                <span class="number" data-target="180">0</span>
+                <span class="label">Jeux présentés</span>
+            </div>
+            <div class="stat-item">
+                <span class="number" data-target="22">0</span>
+                <span class="label">Pays représentés</span>
+            </div>
+            <div class="stat-item">
+                <span class="number" data-target="3500">0</span>
+                <span class="label">Visiteurs</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="container reveal">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-form">
+            <form id="contactForm">
+                <label for="name">Nom</label>
+                <input type="text" id="name" placeholder="Votre nom" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Votre email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Votre message..." required></textarea>
+
+                <button type="submit" class="btn-submit">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>African Game Studios Hub - Média indépendant consacré aux studios de jeux vidéo africains.</p>
+            <p style="margin-top: 8px; font-size: 0.8rem; color: #555;">
+                <i class="fas fa-code"></i> avec <span>❤</span> par la communauté gaming africaine
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== BOUTON RETOUR HAUT ===== -->
+    <button id="back-top" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // =========================================================
+            // 1. PARTICULES
+            // =========================================================
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            const PARTICLE_COUNT = 60;
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+                    this.speedY = (Math.random() - 0.5) * 0.5;
+                    this.opacity = Math.random() * 0.4 + 0.1;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0 || this.x > width) this.speedX *= -1;
+                    if (this.y < 0 || this.y > height) this.speedY *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(204, 0, 0, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(new Particle());
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(204, 0, 0, ${0.08 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+
+            // =========================================================
+            // 2. HEADER SCROLL & MENU MOBILE
+            // =========================================================
+            const header = document.getElementById('header');
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = navMenu.querySelectorAll('a');
+
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 60);
+            });
+
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // =========================================================
+            // 3. DONNÉES STUDIOS AFRICAINS (16 studios)
+            // =========================================================
+            const studiosData = [{
+                id: 1,
+                name: 'Kiro\'o Games',
+                country: 'Cameroun',
+                year: 2012,
+                description: 'Premier studio professionnel d\'Afrique centrale, fondé par Olivier Madiba. Créateur du RPG "Aurion: L\'Héritage des Kori-Odan".',
+                founder: 'Olivier Madiba',
+                website: 'https://kirooworld.com',
+                initials: 'KG',
+                color: '#e63946'
+            }, {
+                id: 2,
+                name: 'Leti Arts',
+                country: 'Ghana',
+                year: 2009,
+                description: 'Studio basé à Accra, fondé par Eyram Tawiah et Wesley Kirinya. Spécialisé dans les jeux et comics inspirés du folklore africain.',
+                founder: 'Eyram Tawiah, Wesley Kirinya',
+                website: 'https://www.letiarts.com',
+                initials: 'LA',
+                color: '#f4a261'
+            }, {
+                id: 3,
+                name: 'Black Matrix Studio Game',
+                country: 'Cameroun',
+                year: 2025,
+                description: 'Jeune studio indépendant fondé par Bello Mouhaman. Créateur de "Monster Forest 1" (survie-horreur) et "Mayas F1".',
+                founder: 'Bello Mouhaman',
+                website: 'https://bmstudio.site',
+                initials: 'BM',
+                color: '#2a9d8f'
+            }, {
+                id: 4,
+                name: 'Maliyo Games',
+                country: 'Nigeria',
+                year: 2012,
+                description: 'Studio panafricain basé à Lagos, fondé par Hugo Obi. Plus de 40 jeux développés, reconnu par Apple et Google.',
+                founder: 'Hugo Obi',
+                website: 'https://www.maliyo.com',
+                initials: 'MG',
+                color: '#e76f51'
+            }, {
+                id: 5,
+                name: 'Celestial Games',
+                country: 'Afrique du Sud',
+                year: 1994,
+                description: 'Premier studio de jeu vidéo indépendant d\'Afrique, fondé à Johannesburg. Créateur de "Toxic Bunny" (1996).',
+                founder: 'Travis Bulford, Nick McKenzie, Brian Johnson, Caleb Salsbury',
+                website: '#',
+                initials: 'CG',
+                color: '#6c757d'
+            }, {
+                id: 6,
+                name: 'Qene Games',
+                country: 'Éthiopie',
+                year: 2018,
+                description: 'Studio éthiopien créant des jeux "avec des racines africaines pour inspirer la prochaine génération".',
+                founder: 'Dawit Abraham, Samuel Sisay',
+                website: '#',
+                initials: 'QG',
+                color: '#3b8c5e'
+            }, {
+                id: 7,
+                name: 'Kayfo Games',
+                country: 'Sénégal',
+                year: 2018,
+                description: 'Studio sénégalais connu pour "Da\'Karapid", un jeu de course inspiré des taxis de Dakar.',
+                founder: 'Julien Herbin',
+                website: '#',
+                initials: 'KG',
+                color: '#d62828'
+            }, {
+                id: 8,
+                name: 'Sea Monster',
+                country: 'Afrique du Sud',
+                year: 2011,
+                description: 'Studio sud-africain spécialisé dans les jeux et animations. Membre fondateur du Panafrican Gaming Group.',
+                founder: 'Wynand Groenewald',
+                website: '#',
+                initials: 'SM',
+                color: '#1d3557'
+            }, {
+                id: 9,
+                name: 'Nyamakop',
+                country: 'Afrique du Sud',
+                year: 2016,
+                description: 'Studio sud-africain connu pour "Relooted", un jeu de braquage à thème afro-futuriste sorti en 2026 sur PC et Xbox.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'NY',
+                color: '#9b5de5'
+            }, {
+                id: 10,
+                name: 'Kuluya',
+                country: 'Nigeria',
+                year: 2012,
+                description: 'Studio nigérian spécialisé dans les jeux mobiles et les serious games, avec des titres comme "Dice Heroes".',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'KU',
+                color: '#ff006e'
+            }, {
+                id: 11,
+                name: 'Kola Studios',
+                country: 'Ouganda',
+                year: 2017,
+                description: 'Studio ougandais développant des jeux mobiles éducatifs et des expériences narratives inspirées de la culture locale.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'KS',
+                color: '#ffbe0b'
+            }, {
+                id: 12,
+                name: 'Lomay',
+                country: 'Madagascar',
+                year: 2010,
+                description: 'Studio malgache créateur de "Gazkar", un jeu de course automobile, l\'un des premiers jeux 3D de Madagascar.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'LM',
+                color: '#3a86ff'
+            }, {
+                id: 13,
+                name: 'Cyan Girls',
+                country: 'Sénégal',
+                year: 2013,
+                description: 'Premier studio sénégalais, composé de trois ingénieures. Créateur de "Dakar Madness", un jeu de course.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'CG',
+                color: '#00bbf9'
+            }, {
+                id: 14,
+                name: 'Noohkema Interactive',
+                country: 'Cameroun',
+                year: 2020,
+                description: 'Studio camerounais de création de jeux vidéo et d\'animation, développant des projets pour mobile et PC.',
+                founder: 'Inconnu',
+                website: 'https://noohkema.com',
+                initials: 'NI',
+                color: '#f15bb5'
+            }, {
+                id: 15,
+                name: 'LimPio Studio',
+                country: 'Togo',
+                year: 2020,
+                description: 'Jeune studio togolais développant des jeux vidéo pour promouvoir la culture et le patrimoine locaux.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'LP',
+                color: '#fee440'
+            }, {
+                id: 16,
+                name: 'Work\'D',
+                country: 'Côte d\'Ivoire',
+                year: 2019,
+                description: 'Studio ivoirien spécialisé dans la création de jeux mobiles et d\'applications ludiques.',
+                founder: 'Inconnu',
+                website: '#',
+                initials: 'WD',
+                color: '#00f5d4'
+            }];
+
+            // =========================================================
+            // 4. GÉNÉRATION DES SECTIONS
+            // =========================================================
+
+            // 4a. Studios à la une (3 premiers)
+            const featuredGrid = document.getElementById('featuredGrid');
+            const featuredStudios = studiosData.slice(0, 3);
+
+            featuredGrid.innerHTML = featuredStudios.map(s => `
+                <div class="featured-card">
+                    <div class="studio-logo" style="background:${s.color};">${s.initials}</div>
+                    <h3>${s.name}</h3>
+                    <span class="country"><i class="fas fa-map-marker-alt"></i> ${s.country}</span>
+                    <p>${s.description}</p>
+                    <div class="small-meta">
+                        <i class="fas fa-user"></i> Fondateur : ${s.founder}
+                        ${s.website !== '#' ? ` • <a href="${s.website}" target="_blank" style="color:#cc0000;">Site officiel <i class="fas fa-external-link-alt"></i></a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            // 4b. Liste complète avec recherche
+            const studiosGrid = document.getElementById('studiosGrid');
+            const searchInput = document.getElementById('searchInput');
+
+            function renderStudios(filter = '') {
+                const filtered = studiosData.filter(s =>
+                    s.name.toLowerCase().includes(filter.toLowerCase()) ||
+                    s.country.toLowerCase().includes(filter.toLowerCase()) ||
+                    (s.founder && s.founder.toLowerCase().includes(filter.toLowerCase()))
+                );
+                if (filtered.length === 0) {
+                    studiosGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#888;">Aucun studio trouvé.</p>`;
+                    return;
+                }
+                studiosGrid.innerHTML = filtered.map(s => `
+                    <div class="studio-card">
+                        <div class="img-placeholder">
+                            <div class="studio-logo" style="background:${s.color};">${s.initials}</div>
+                        </div>
+                        <div class="info">
+                            <h4>${s.name}</h4>
+                            <div class="meta"><i class="fas fa-map-marker-alt"></i> ${s.country} • ${s.year}</div>
+                            <p>${s.description}</p>
+                            <p style="font-size:0.8rem;color:#888;margin-top:-6px;"><i class="fas fa-user"></i> ${s.founder}</p>
+                            <div class="actions">
+                                <a href="${s.website}" target="_blank" class="btn-sm" ${s.website === '#' ? 'style="pointer-events:none;opacity:0.5;"' : ''}>
+                                    <i class="fas fa-external-link-alt"></i> Voir plus
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderStudios();
+
+            searchInput.addEventListener('input', function() {
+                renderStudios(this.value);
+            });
+
+            // =========================================================
+            // 5. ACTUALITÉS 2026
+            // =========================================================
+            const newsData = [{
+                title: 'Relooted : le jeu sud-africain qui fait sensation',
+                date: '10 février 2026',
+                excerpt: 'Développé par le studio Nyamakop, "Relooted" est un jeu de braquage afro-futuriste où les joueurs doivent récupérer 70 artefacts africains dans des musées européens. Le jeu est disponible sur PC et Xbox Series X/S.[reference:0]'
+            }, {
+                title: 'Le marché africain du jeu vidéo atteint 2,29 milliards de dollars',
+                date: '10 février 2026',
+                excerpt: 'Selon le rapport "State of the African Video Game Industry 2026", le marché africain du jeu vidéo a généré environ 2,29 milliards de dollars de revenus en 2025, avec le mobile qui représente 60% du marché.[reference:1]'
+            }, {
+                title: 'Black Matrix Studio prépare Monster Forest 2',
+                date: '21 juin 2026',
+                excerpt: 'Le jeune studio camerounais annonce la suite très attendue de son jeu de survie-horreur. Monster Forest 2 promet des animations plus réalistes, des environnements immersifs et des créatures redoutables.'
+            }, {
+                title: 'Morocco Gaming Expo 2026 : un succès',
+                date: '27 mai 2026',
+                excerpt: 'La 3ᵉ édition du Morocco Gaming Expo s\'est tenue à Rabat du 20 au 24 mai 2026, sous le Haut Patronage du Roi, rassemblant les acteurs majeurs du gaming africain.[reference:2]'
+            }, {
+                title: 'Leti Arts dévoile "The Legend of Ananse"',
+                date: '2 juin 2026',
+                excerpt: 'Le studio ghanéen Leti Arts présente un nouveau jeu d\'action-aventure mettant en scène le célèbre personnage du folklore africain.'
+            }, {
+                title: 'Supercell lance un programme de subventions pour les développeurs africains',
+                date: '22 décembre 2025',
+                excerpt: 'Supercell va lancer en 2026 un programme de subventions non dilutives de 20 000 à 200 000 dollars pour les studios africains sélectionnés.[reference:3]'
+            }];
+
+            const newsGrid = document.getElementById('newsGrid');
+            newsGrid.innerHTML = newsData.map(n => `
+                <div class="news-card">
+                    <div class="date">${n.date}</div>
+                    <h4>${n.title}</h4>
+                    <p>${n.excerpt}</p>
+                </div>
+            `).join('');
+
+            // =========================================================
+            // 6. COMPTEURS ANIMÉS
+            // =========================================================
+            const stats = document.querySelectorAll('.stat-item .number');
+            let statsAnimated = false;
+
+            function animateStats() {
+                if (statsAnimated) return;
+                statsAnimated = true;
+                stats.forEach(stat => {
+                    const target = parseInt(stat.dataset.target);
+                    let current = 0;
+                    const increment = Math.ceil(target / 50);
+                    const duration = 1800;
+                    const stepTime = Math.max(20, duration / 50);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        stat.textContent = current;
+                    }, stepTime);
+                });
+            }
+
+            // =========================================================
+            // 7. REVEAL AU DÉFILEMENT + DÉCLENCHEMENT COMPTEURS
+            // =========================================================
+            const revealElements = document.querySelectorAll('.reveal');
+
+            function checkReveal() {
+                const windowHeight = window.innerHeight;
+                let statsSectionVisible = false;
+
+                revealElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const isVisible = rect.top < windowHeight - 80 && rect.bottom > 80;
+                    if (isVisible) {
+                        el.classList.add('visible');
+                        if (el.querySelector('.stats-grid')) {
+                            statsSectionVisible = true;
+                        }
+                    }
+                });
+
+                if (statsSectionVisible) {
+                    animateStats();
+                }
+            }
+
+            window.addEventListener('scroll', checkReveal);
+            window.addEventListener('resize', checkReveal);
+            setTimeout(checkReveal, 200);
+
+            // =========================================================
+            // 8. BOUTON RETOUR HAUT
+            // =========================================================
+            const backTop = document.getElementById('back-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    backTop.classList.add('visible');
+                } else {
+                    backTop.classList.remove('visible');
+                }
+            });
+
+            backTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // =========================================================
+            // 9. FORMULAIRE CONTACT
+            // =========================================================
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !message) {
+                    alert('Veuillez remplir tous les champs.');
+                    return;
+                }
+
+                alert(`Merci ${name} ! Votre message a été envoyé.\nNous vous répondrons à ${email} dans les plus brefs délais.`);
+                this.reset();
+            });
+
+            // =========================================================
+            // 10. NAVIGATION ACTIVE PAR SCROLL
+            // =========================================================
+            const sections = document.querySelectorAll('section[id]');
+            const navLinksAll = document.querySelectorAll('.nav-menu a');
+
+            function updateActiveLink() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinksAll.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveLink);
+
+            // =========================================================
+            // 11. FORCER L'ANIMATION DES STATS SI DÉJÀ VISIBLE
+            // =========================================================
+            window.addEventListener('load', function() {
+                checkReveal();
+                const statsSection = document.querySelector('.stats-grid');
+                if (statsSection) {
+                    const rect = statsSection.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 80) {
+                        animateStats();
+                    }
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
